@@ -154,6 +154,7 @@ export function Holdings({ a, history }: { a: Analysis; history: History }) {
                           }
                         >
                           {h.riskShare === null ? "n/a" : pct(h.riskShare * 100)}
+                          {h.riskShare !== null && h.riskShare > h.weight * 1.5 && h.riskShare - h.weight > 0.02 && <span className="sr-only"> (well above its weight)</span>}
                         </span>
                       </span>
                     </td>

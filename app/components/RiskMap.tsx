@@ -96,7 +96,8 @@ export function RiskMap({ a }: { a: Analysis }) {
             </text>
           ))}
           <text x={PAD.left} y={PAD.top + 2} fontSize={AXIS_FONT} fill="var(--text-tertiary)">
-            ↑ thirty-day return · annualised volatility → (log)
+            {/* the full caption runs past a phone-width chart, so it shortens there */}
+            {W < 380 ? "↑ 30d return · volatility → (log)" : "↑ thirty-day return · annualised volatility → (log)"}
           </text>
 
           {/* Unheld universe first, in outline, so held names paint over. */}

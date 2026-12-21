@@ -103,9 +103,9 @@ export function Rail({
 }) {
   const active = useActiveSection(sections);
   return (
-    <aside className="sticky top-0 hidden h-screen w-[232px] shrink-0 flex-col border-r border-border bg-bg-subtle lg:flex print-hide">
+    <aside className="sticky top-0 hidden h-svh w-[232px] shrink-0 flex-col border-r border-border bg-bg-subtle lg:flex print-hide">
       <div className="flex h-14 items-center border-b border-border px-5">
-        <Link href="/" title="Afterhours home" className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <Link href="/" title="Afterhours home" className="rounded-md">
           <Logo />
         </Link>
       </div>
@@ -129,7 +129,7 @@ export function Rail({
         })}
       </nav>
       <div className="border-t border-border px-3 py-3 text-[11px] text-tertiary">
-        <button type="button" onClick={onOpenHelp} className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left transition-colors hover:bg-surface-hover hover:text-text">
+        <button type="button" onClick={onOpenHelp} className="flex w-full items-center justify-between whitespace-nowrap rounded-md px-2 py-1.5 text-left transition-colors hover:bg-surface-hover hover:text-text">
           How the numbers are made
           <kbd className="numeric rounded border border-border px-1 text-[10px]">?</kbd>
         </button>

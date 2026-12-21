@@ -51,8 +51,10 @@
   --asset-4: #8f9aa6; /* cash, slate */
   --asset-other: #6d766c;
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
-  --shadow-md: 0 12px 32px -10px rgb(0 0 0 / 0.7);
+  /* Shadows carry the neutral hue too, never flat grey */
+  --shadow-sm: 0 1px 2px rgb(1 4 1 / 0.5);
+  --shadow-md: 0 12px 32px -10px rgb(1 4 1 / 0.7);
+  --scrim: rgb(3 8 3 / 0.55);
 }
 
 [data-theme="light"] {
@@ -90,6 +92,7 @@
 
   --shadow-sm: 0 1px 2px rgb(16 20 16 / 0.06);
   --shadow-md: 0 8px 24px -8px rgb(16 20 16 / 0.14);
+  --scrim: rgb(18 22 18 / 0.4);
 }
 
 @theme inline {
@@ -121,6 +124,9 @@
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", "JetBrains Mono",
     Menlo, Consolas, monospace;
   --font-display: var(--font-pixel), "Pixelify Sans", "Silkscreen", ui-monospace, monospace;
+  /* The system's own faces, hinted for small sizes: used for text at 12px and under. */
+  --font-system: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-system-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 /* ── Base ──────────────────────────────────────────────────────── */
@@ -130,6 +136,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -137,13 +144,14 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  hanging-punctuation: first allow-end last;
 }
 
 /* Figures align column to column and never reflow as digits change. */
 @utility numeric {
   font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum", "zero";
   letter-spacing: -0.01em;
 }
 
@@ -154,14 +162,15 @@ body {
    whole point. */
 @utility figure {
   font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum", "zero";
   letter-spacing: -0.02em;
   font-weight: 700;
 }
 
 /* Small-caps section label. */
 @utility label {
+  font-family: var(--font-system);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -202,7 +211,7 @@ body {
    twelve pixels. */
 @utility hero-glow {
   background-image:
-    radial-gradient(60% 90% at 15% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+    radial-gradient(60% 90% at 15% 0%, color-mix(in srgb, var(--brand) 16.0%, transparent) 0%, color-mix(in srgb, var(--brand) 15.4%, transparent) 9%, color-mix(in srgb, var(--brand) 13.7%, transparent) 18%, color-mix(in srgb, var(--brand) 11.1%, transparent) 26%, color-mix(in srgb, var(--brand) 8.0%, transparent) 35%, color-mix(in srgb, var(--brand) 4.9%, transparent) 44%, color-mix(in srgb, var(--brand) 2.3%, transparent) 52%, color-mix(in srgb, var(--brand) 0.6%, transparent) 61%, color-mix(in srgb, var(--brand) 0.0%, transparent) 70%),
     radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--border-strong) 55%, transparent) 1px, transparent 1.5px);
   background-size: auto, 12px 12px;
   background-position: 0 0, 6px 6px;
@@ -356,6 +365,37 @@ body {
   backdrop-filter: blur(6px);
 }
 
+/* Small text, 12px and under, uses the system's own faces, which are
+   hinted for those sizes. Figures stay monospaced: the system mono. */
+:is(.text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-xs) {
+  font-family: var(--font-system);
+}
+:is(.numeric, .figure, .font-mono):is(.text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-xs),
+:is(.numeric, .figure, .font-mono) :is(.text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-xs):not(.font-sans),
+:is(.text-\[9px\], .text-\[10px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-xs) :is(.numeric, .figure, .font-mono),
+svg text, svg text:is(.numeric) {
+  font-family: var(--font-system-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum", "zero";
+}
+
+/* A highlight reaches a little past the words it marks. */
+mark {
+  background: color-mix(in srgb, var(--brand) 24%, transparent);
+  color: inherit;
+  padding: 0.05em 0.22em;
+  margin: 0 -0.22em;
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Quote marks that open a line hang outside its edge. */
+blockquote > p:first-child,
+.hang-quote {
+  text-indent: -0.42em;
+}
+
 /* Sections offset their anchor below the sticky bars. */
 [data-panel] {
   scroll-margin-top: 96px;
@@ -418,16 +458,16 @@ body {
 @media print {
   :root {
     --bg: #ffffff;
-    --bg-subtle: #f6f7fa;
+    --bg-subtle: #f5f7f4;
     --surface: #ffffff;
-    --surface-hover: #f2f4f9;
-    --surface-active: #e8ebf3;
-    --border: #d9dde8;
-    --border-strong: #b9c0d2;
-    --text: #111420;
-    --text-secondary: #3f4558;
-    --text-tertiary: #6b7189;
-    --brand: #3f47c9;
+    --surface-hover: #f1f4ef;
+    --surface-active: #e5eae2;
+    --border: #dfe4dc;
+    --border-strong: #c8cfc4;
+    --text: #121612;
+    --text-secondary: #464e45;
+    --text-tertiary: #6d766c;
+    --brand: #1a9e00;
     --calm: #1f8a63;
     --watch: #8a6410;
     --elevated: #a34f1c;

@@ -53,7 +53,7 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Button({ variant = "secondary", size = "md", className = "", ...props }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45";
+    "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45";
   const sizes = { sm: "h-7 px-2.5 text-xs", md: "h-9 px-3.5 text-[13px]", lg: "h-11 px-5 text-[14px]" };
   const variants = {
     primary: "bg-primary text-primary-text hover:opacity-90",
@@ -119,7 +119,7 @@ export function CopyLink({ label = "Copy link" }: { label?: string }) {
           setCopied(true);
         } catch {}
       }}
-      className="inline-flex items-center gap-1 rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-tertiary transition-colors hover:border-border-strong hover:text-text"
+      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-tertiary transition-colors hover:border-border-strong hover:text-text"
       aria-live="polite"
     >
       <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">

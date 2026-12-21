@@ -148,7 +148,7 @@ export function VarianceSplit({ a }: { a: Analysis }) {
         ))}
       </ul>
       {rows.length > 6 && (
-        <button type="button" onClick={() => setAll((v) => !v)} className="mt-2 text-[11px] text-tertiary underline decoration-border-strong underline-offset-2 hover:text-text">
+        <button type="button" onClick={() => setAll((v) => !v)} className="mt-2 whitespace-nowrap text-[11px] text-tertiary underline decoration-border-strong underline-offset-2 hover:text-text">
           {all ? "Show fewer" : `Show all ${rows.length}`}
         </button>
       )}

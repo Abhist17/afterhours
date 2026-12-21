@@ -59,11 +59,11 @@ export function Mark({
 }
 
 /** Mark and wordmark, as the top bar shows them. */
-export function Logo({ size = 22 }: { size?: number }) {
+export function Logo({ size = 22, compact = false }: { size?: number; compact?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
       <Mark size={size} />
-      <span className="display text-[19px] leading-none text-text">Afterhours</span>
+      <span className={`display text-[19px] leading-none text-text ${compact ? "max-[419px]:hidden" : ""}`}>Afterhours</span>
     </span>
   );
 }

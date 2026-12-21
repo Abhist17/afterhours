@@ -209,11 +209,11 @@ export function OnChain({
             <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-tertiary">
               <label className="flex items-center gap-1">
                 limit
-                <input type="number" min={0} max={100} value={riskLimit} onChange={(e) => setRiskLimit(Math.max(0, Math.min(100, Number(e.target.value))))} className="numeric h-6 w-14 rounded-md border border-border bg-bg-subtle px-1.5 text-[11px] text-text focus:border-focus focus:outline-none" aria-label="Risk limit" />
+                <input type="number" min={0} max={100} value={riskLimit} onChange={(e) => setRiskLimit(Math.max(0, Math.min(100, Number(e.target.value))))} className="numeric h-6 w-14 rounded-md border border-border bg-bg-subtle px-1.5 text-[11px] text-text focus:border-focus" aria-label="Risk limit" />
               </label>
               <label className="flex items-center gap-1">
                 band
-                <input type="number" min={0} max={100} value={driftBand / 100} onChange={(e) => setDriftBand(Math.max(0, Math.min(10_000, Number(e.target.value) * 100)))} className="numeric h-6 w-14 rounded-md border border-border bg-bg-subtle px-1.5 text-[11px] text-text focus:border-focus focus:outline-none" aria-label="Drift band in percentage points" />
+                <input type="number" min={0} max={100} value={driftBand / 100} onChange={(e) => setDriftBand(Math.max(0, Math.min(10_000, Number(e.target.value) * 100)))} className="numeric h-6 w-14 rounded-md border border-border bg-bg-subtle px-1.5 text-[11px] text-text focus:border-focus" aria-label="Drift band in percentage points" />
                 pp
               </label>
               <Button size="sm" variant="primary" className="!h-6 !px-2 !text-[11px]" disabled={!!busy || targets.length === 0} onClick={() => run("policy", () => savePolicy(wallet!, riskLimit, driftBand, targets))}>
@@ -283,7 +283,7 @@ export function OnChain({
                         <span className="text-tertiary">account</span>
                       )}
                       {isOwner && (
-                        <button type="button" onClick={() => run("close", () => closeSnapshot(wallet!, s.address))} disabled={!!busy} className="text-tertiary hover:text-severe" aria-label="Close this snapshot and reclaim its rent">
+                        <button type="button" onClick={() => run("close", () => closeSnapshot(wallet!, s.address))} disabled={!!busy} className="whitespace-nowrap text-tertiary hover:text-severe" aria-label="Close this snapshot and reclaim its rent">
                           close
                         </button>
                       )}

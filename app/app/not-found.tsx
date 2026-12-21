@@ -3,7 +3,7 @@ import { Mark } from "@/components/Logo";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-[1500px] flex-col items-start justify-center px-6">
+    <main className="mx-auto flex min-h-svh max-w-[1500px] flex-col items-start justify-center px-6">
       <p className="label mb-3 flex items-center gap-2" style={{ color: "var(--brand)" }}>
         <Mark size={16} />
         Afterhours

@@ -68,7 +68,7 @@ export function HowItWorks({ open, onClose }: { open: boolean; onClose: () => vo
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 py-[6vh]" onClick={onClose} role="presentation">
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-[var(--scrim)] px-4 py-[6svh]" onClick={onClose} role="presentation">
       <div ref={card} className="card max-h-full w-full max-w-lg overflow-y-auto p-6 shadow-lg" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="how-title">
         <h2 id="how-title" className="text-[15px] font-semibold text-text">How Afterhours reads a book</h2>
         {SECTIONS.map((s) => (

@@ -90,7 +90,7 @@ export function Watch({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-medium tracking-wide transition-colors hover:text-text ${watching ? "border-brand text-text" : "border-border text-tertiary hover:border-border-strong"}`}
+        className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-[10px] font-medium tracking-wide transition-colors hover:text-text ${watching ? "border-brand text-text" : "border-border text-tertiary hover:border-border-strong"}`}
         aria-expanded={open}
         aria-haspopup="dialog"
       >
@@ -114,7 +114,7 @@ export function Watch({
                 step={0.25}
                 value={settings.movePct}
                 onChange={(e) => setSettings((s) => ({ ...s, movePct: Math.max(0.25, Number(e.target.value) || 0) }))}
-                className="numeric h-7 w-16 rounded-md border border-border bg-bg-subtle px-1.5 text-right text-[11px] text-text focus:border-focus focus:outline-none"
+                className="numeric h-7 w-16 rounded-md border border-border bg-bg-subtle px-1.5 text-right text-[11px] text-text focus:border-focus"
                 aria-label="Move since the close, percent"
               />
               % since the close
@@ -129,7 +129,7 @@ export function Watch({
               step={1}
               value={settings.scoreLimit}
               onChange={(e) => setSettings((s) => ({ ...s, scoreLimit: Math.max(1, Math.min(100, Number(e.target.value) || 0)) }))}
-              className="numeric h-7 w-16 rounded-md border border-border bg-bg-subtle px-1.5 text-right text-[11px] text-text focus:border-focus focus:outline-none"
+              className="numeric h-7 w-16 rounded-md border border-border bg-bg-subtle px-1.5 text-right text-[11px] text-text focus:border-focus"
               aria-label="Risk score limit"
             />
           </label>

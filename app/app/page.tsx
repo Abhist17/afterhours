@@ -82,7 +82,7 @@ export default function Landing() {
   const open = (query: string) => router.push(`/dashboard/${query}`);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-svh">
       {/* ── Nav ─────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4 sm:px-6">

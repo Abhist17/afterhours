@@ -53,7 +53,7 @@ export function WhatIf({
 
   if (!held.length) return <p className="px-4 py-4 text-xs text-tertiary">Nothing to move yet.</p>;
 
-  const select = "numeric h-6 rounded-md border border-border bg-bg-subtle px-1.5 text-[11px] text-text focus:border-focus focus:outline-none";
+  const select = "numeric h-6 rounded-md border border-border bg-bg-subtle px-1.5 text-[11px] text-text focus:border-focus";
 
   return (
     <div className="px-4 py-3.5">

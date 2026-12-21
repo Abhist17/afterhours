@@ -66,7 +66,7 @@ export function Stress({ a }: { a: Analysis }) {
                 className={`flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors ${on ? "bg-surface-active" : "hover:bg-surface-hover"}`}
                 aria-pressed={on}
               >
-                <span className="w-[13.5rem] shrink-0 text-[12px] text-text">
+                <span className="w-[9.5rem] shrink-0 truncate sm:w-[13.5rem] whitespace-nowrap text-[12px] text-text" title={s.at ? `${s.label}, ${dayLabel(s.at)}` : s.label}>
                   {s.label}
                   {s.at && <span className="numeric ml-1.5 text-[10px] text-tertiary">{dayLabel(s.at)}</span>}
                 </span>

@@ -37,13 +37,20 @@ export const metadata: Metadata = {
     url: SITE_URL,
     images: [{ url: `${BASE}/og.png`, width: 1200, height: 630, alt: "The Afterhours desk reading a real xStocks wallet" }],
   },
-  twitter: { card: "summary_large_image", title: "Afterhours", description: DESCRIPTION, images: [`${BASE}/og.png`] },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@_abhist_",
+    title: "Afterhours: risk desk for tokenized stocks on Solana",
+    description: DESCRIPTION,
+    images: [{ url: `${BASE}/og.png`, alt: "The Afterhours desk reading a real xStocks wallet" }],
+  },
+  alternates: { canonical: SITE_URL },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0d12" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#060706" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7f4" },
   ],
 };
 

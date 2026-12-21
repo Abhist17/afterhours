@@ -203,7 +203,7 @@ export function Drift({
             value={band}
             onChange={(e) => setBand(Number(e.target.value))}
             aria-label="Rebalance band"
-            className="numeric h-6 rounded-md border border-border bg-bg-subtle px-1 text-[11px] text-text focus:border-focus focus:outline-none"
+            className="numeric h-6 rounded-md border border-border bg-bg-subtle px-1 text-[11px] text-text focus:border-focus"
           >
             {[0.02, 0.05, 0.1].map((b) => (
               <option key={b} value={b}>±{(b * 100).toFixed(0)}pp</option>
@@ -225,10 +225,10 @@ export function Drift({
                 value={Math.round(t.weight * 1000) / 10}
                 onChange={(e) => setWeight(t.symbol, Math.max(0, Number(e.target.value)) / 100)}
                 aria-label={`Target weight for ${t.symbol}`}
-                className="numeric h-6 w-20 rounded-md border border-border bg-surface px-1.5 text-[11px] text-text focus:border-focus focus:outline-none"
+                className="numeric h-6 w-20 rounded-md border border-border bg-surface px-1.5 text-[11px] text-text focus:border-focus"
               />
               <span className="text-tertiary">%</span>
-              <button type="button" onClick={() => remove(t.symbol)} className="ml-auto text-[11px] text-tertiary hover:text-severe" aria-label={`Remove ${t.symbol} from targets`}>remove</button>
+              <button type="button" onClick={() => remove(t.symbol)} className="ml-auto whitespace-nowrap text-[11px] text-tertiary hover:text-severe" aria-label={`Remove ${t.symbol} from targets`}>remove</button>
             </div>
           ))}
           <div className="flex items-center gap-2 pt-1 text-[12px]">
@@ -239,7 +239,7 @@ export function Drift({
                 e.target.value = "";
               }}
               aria-label="Add an asset to the targets"
-              className="numeric h-6 rounded-md border border-border bg-surface px-1.5 text-[11px] text-text focus:border-focus focus:outline-none"
+              className="numeric h-6 rounded-md border border-border bg-surface px-1.5 text-[11px] text-text focus:border-focus"
             >
               <option value="" disabled>+ add asset</option>
               {ASSETS.filter((x) => !targets.some((t) => t.symbol === x.symbol)).map((x) => (
@@ -268,6 +268,7 @@ export function Drift({
                   {pct(l.actual * 100, 0)} <span className="text-tertiary">vs</span> {pct(l.target * 100, 0)}
                   <span className="ml-2" style={{ color: outside ? (l.drift > 0 ? "var(--elevated)" : "var(--watch)") : "var(--text-tertiary)" }}>
                     {signedPp(l.drift)}
+                    {outside && <span className="ml-1">{l.drift > 0 ? "over band" : "under band"}</span>}
                   </span>
                 </span>
               </div>
@@ -417,7 +418,7 @@ export function Drift({
                             <>
                               {" · "}
                               <span style={{ color: quoted.priceImpact > 0.01 ? "var(--severe)" : quoted.priceImpact > 0.003 ? "var(--watch)" : undefined }}>
-                                {(quoted.priceImpact * 100).toFixed(2)}% impact
+                                {(quoted.priceImpact * 100).toFixed(2)}% impact{quoted.priceImpact > 0.01 ? ", high" : ""}
                               </span>
                             </>
                           )}
@@ -425,7 +426,7 @@ export function Drift({
                             <>
                               {" · "}
                               <span style={{ color: mark.shortfall > 0.01 ? "var(--severe)" : mark.shortfall > 0.003 ? "var(--watch)" : "var(--calm)" }}>
-                                {mark.shortfall > 0 ? `${(mark.shortfall * 100).toFixed(2)}% below` : `${(-mark.shortfall * 100).toFixed(2)}% above`} the feed
+                                {mark.shortfall > 0 ? `${(mark.shortfall * 100).toFixed(2)}% below` : `${(-mark.shortfall * 100).toFixed(2)}% above`} the feed{mark.shortfall > 0.01 ? ", a poor fill" : ""}
                               </span>
                             </>
                           )}

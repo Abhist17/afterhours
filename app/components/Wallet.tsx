@@ -96,7 +96,7 @@ export function ConnectButton({ onConnected }: { onConnected?: (address: string)
                 key={w.adapter.name}
                 type="button"
                 onClick={() => void pick(w.adapter.name)}
-                className={`flex items-center gap-2 rounded px-2 py-1.5 text-left text-[12px] text-text hover:bg-surface-hover ${wallet?.adapter.name === w.adapter.name ? "bg-surface-active" : ""}`}
+                className={`flex items-center gap-2 whitespace-nowrap rounded px-2 py-1.5 text-left text-[12px] text-text hover:bg-surface-hover ${wallet?.adapter.name === w.adapter.name ? "bg-surface-active" : ""}`}
               >
                 {w.adapter.icon && (
                   // eslint-disable-next-line @next/next/no-img-element
